@@ -161,6 +161,10 @@ body {
   padding: 0;
 }
 
+.section-heading i {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+
 .skills-container {
   width: 80%;
   max-width: 800px;
@@ -215,13 +219,15 @@ body {
   background-color: var(--secondary-color);
 }
 
-/* --- experience section --- */
-#experience {
+/* --- experience section & education section --- */
+#experience,
+#education {
   margin-top: clamp(4rem, 3vw, 4.5rem);
   padding-bottom: 4rem;
 }
 
-.experience-container {
+.experience-container,
+.education-container {
   width: 80%;
   max-width: 800px;
   margin: 0 auto;
@@ -230,28 +236,98 @@ body {
   position: relative;
 }
 
-.timeline-divider {
-  position: absolute;
-  width: 0;
-  border: 2px dashed var(--primary-color);
-  height: 80%;
-  top: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.job-article {
+.job-article,
+.course-article {
   width: 40%;
   padding-right: 2rem;
 }
 
-.job-article:nth-child(2n) {
+.job-article:nth-child(2n),
+.course-article:nth-child(2n) {
   align-self: flex-end;
   padding-right: 0;
   padding-left: 2rem;
 }
 
-.job-article:nth-child(1n):after {
+.job-title,
+.course-title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.course-title {
+  text-align: right;
+}
+
+.job-title .img-container,
+.course-title .img-container {
+  width: 24%;
+}
+
+.job-title img,
+.course-title img {
+  border-radius: 50%;
+  max-width: 100%;
+  background-position: center;
+  background-size: cover;
+}
+
+.job-title h3,
+.course-title h3 {
+  margin: 0;
+  padding-bottom: 0.2rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  color: var(--primary-color);
+}
+
+.job-title p,
+.course-title p {
+  margin: 0;
+  padding: 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #aaa;
+  letter-spacing: 0.05rem;
+}
+
+.job-description p,
+.course-description p {
+  margin: 0;
+  padding: 0;
+  text-align: justify;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--dark-text-color);
+}
+
+/* timeline divider */
+.timeline-divider {
+  position: absolute;
+  width: 0;
+  border: 2px dashed var(--primary-color);
+  height: 69%;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.progress-indicator {
+  position: sticky;
+  top: 32%;
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  color: var(--primary-color);
+}
+
+.progress-indicator i {
+  position: relative;
+  top: 30px;
+  margin: -3px;
+  transform: rotate(90deg);
+  transform-origin: top center;
+}
+
+.job-article:nth-child(1n):after,
+.course-article:nth-child(1n):after {
   content: "";
   width: 1rem;
   height: 1rem;
@@ -265,7 +341,8 @@ body {
   z-index: 1;
 }
 
-.job-article:nth-child(2n):after {
+.job-article:nth-child(2n):after,
+.course-article:nth-child(2n):after {
   content: "";
   width: 1rem;
   height: 1rem;
@@ -276,7 +353,8 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
-.job-article:nth-child(3n):after {
+.job-article:nth-child(3n):after,
+.course-article:nth-child(3n):after {
   content: "";
   width: 1rem;
   height: 1rem;
@@ -288,7 +366,8 @@ body {
   transform: translateX(-50%);
 }
 
-.job-article:nth-child(4n):after {
+.job-article:nth-child(4n):after,
+.course-article:nth-child(4n):after {
   content: "";
   width: 1rem;
   height: 1rem;
@@ -299,61 +378,5 @@ body {
   left: 50%;
   transform: translateX(-50%);
 }
-
-.progress-indicator {
-  position: sticky;
-  top: 32%;
-  font-size: clamp(1.5rem, 2vw, 2rem);
-  color: var(--primary-color);
-}
-
-.progress-indicator i {
-  margin: -4px;
-  transform: rotate(90deg);
-  transform-origin: top center;
-}
-
-
-
-.job-title {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.job-title .img-container {
-  width: 24%;
-}
-
-.job-title img {
-  max-width: 100%;
-  background-position: center;
-  background-size: cover;
-}
-
-.job-title h3 {
-  margin: 0;
-  padding-bottom: 0.2rem;
-  font-size: clamp(1.2rem, 2vw, 1.5rem);
-  color: var(--primary-color);
-}
-
-.job-title p {
-  margin: 0;
-  padding: 0;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: #aaa;
-  letter-spacing: 0.05rem;
-}
-
-.job-description p {
-  margin: 0;
-  padding: 0;
-  text-align: justify;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  color: var(--dark-text-color);
-}
-/* --- education section --- */
 /* --- projects section --- */
 /* --- contact section --- */
